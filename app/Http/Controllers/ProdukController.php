@@ -8,7 +8,7 @@ use App\Models\produk;
 class ProdukController extends Controller
 {
     //
-    public function index()
+    public function index(Request $request)
     {
         //
         $toko = [
@@ -16,7 +16,12 @@ class ProdukController extends Controller
             'alamat_toko' => 'Jl. Raya No. 123',
             'type' => 'Toko Online',
         ];
-        $produk = produk::get(); //query untuk mengambil semua data dari tabel produk
+
+        $request->keyword;
+
+        $produk = produk::when($request->keyword, function ($query, $keyword) {
+            return $query->where('nama_produk', 'like', "%{$keyword}%");
+        })->get(); //query untuk mengambil semua data dari tabel produk
         // $queryBuilder = DB::table()->get(); //query builder untuk mengambil semua data dari tabel produk
         return view('pages.produk.show', [
             'data_toko' => $toko,

@@ -16,8 +16,18 @@
         <div class="alert alert-danger">{{ session('message') }}</div>
     @endif
     <div class="card">
-        <div class="card-header">
+        <div class="card-header d-flex justify-content-between align-items-center">
             Daftar Produk Kami
+            <div class="d-flex gap-2">
+                @if (Request()->keyword != '')
+                    <a href="/products" class="btn btn-info">Reset</a>
+                @endif
+                <form class="input-group" style="width: 350px;">
+                    <input type="text" class="form-control" value="{{Request()->keyword}}" name="keyword"
+                        placeholder="Cari data produk">
+                    <button class="btn btn-success" type="submit" id="button-addon2">Cari Data Produk</button>
+                </form>
+            </div>
         </div>
         <div class="card-body">
             <table class="table table-striped table-bordered">
@@ -32,7 +42,7 @@
                 </thead>
                 <tbody>
 
-                    @foreach ($data_produk as $item)
+                    @forelse ($data_produk as $item)
                         <tr>
                             <th scope="row">{{ $loop->iteration }}</th>
                             <td>{{$item->nama_produk}}</td>
@@ -48,11 +58,34 @@
                                 <a href="/products/{{$item->id_produk}}" type="button" class="btn btn-primary">Detail</a>
                             </td>
                         </tr>
-                    @endforeach
-
+                    @empty
+                        <tr>
+                            <td colspan="5" class="text-center">Data Produk Tidak Ditemukan</td>
+                        </tr>
+                    @endforelse
                 </tbody>
             </table>
         </div>
+    </div>
+    <!-- Modal -->
+    @foreach ($data_produk as $item)
+        <div class="modal fade" id="hapus{{$item->id_produk}}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+            <td>{{$item->harga}}</td>
+            <td>{{$item->deskripsi_produk}}</td>
+            <td>
+                <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#hapus{{$item->id_produk}}">
+                    Hapus
+                </button>
+                <!-- <button type="button" class="btn btn-danger">Hapus</button> -->
+                <a href="/products/{{$item->id_produk}}/edit" type="button" class="btn btn-warning">Edit</a>
+                <a href="/products/{{$item->id_produk}}" type="button" class="btn btn-primary">Detail</a>
+            </td>
+            </tr>
+    @endforeach
+
+        </tbody>
+        </table>
+    </div>
     </div>
     <!-- Modal -->
     @foreach ($data_produk as $item)
