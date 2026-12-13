@@ -19,6 +19,9 @@
                 <li class="nav-item">
                     <a class="nav-link" href="/products">Produk Kami</a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/kategori">Kategori</a>
+                </li>
             </ul>
         </div>
     </div>

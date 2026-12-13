@@ -41,7 +41,6 @@
                     </tr>
                 </thead>
                 <tbody>
-
                     @forelse ($data_produk as $item)
                         <tr>
                             <th scope="row">{{ $loop->iteration }}</th>
@@ -53,7 +52,6 @@
                                     data-bs-target="#hapus{{$item->id_produk}}">
                                     Hapus
                                 </button>
-                                <!-- <button type="button" class="btn btn-danger">Hapus</button> -->
                                 <a href="/products/{{$item->id_produk}}/edit" type="button" class="btn btn-warning">Edit</a>
                                 <a href="/products/{{$item->id_produk}}" type="button" class="btn btn-primary">Detail</a>
                             </td>
@@ -67,26 +65,7 @@
             </table>
         </div>
     </div>
-    <!-- Modal -->
-    @foreach ($data_produk as $item)
-        <div class="modal fade" id="hapus{{$item->id_produk}}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-            <td>{{$item->harga}}</td>
-            <td>{{$item->deskripsi_produk}}</td>
-            <td>
-                <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#hapus{{$item->id_produk}}">
-                    Hapus
-                </button>
-                <!-- <button type="button" class="btn btn-danger">Hapus</button> -->
-                <a href="/products/{{$item->id_produk}}/edit" type="button" class="btn btn-warning">Edit</a>
-                <a href="/products/{{$item->id_produk}}" type="button" class="btn btn-primary">Detail</a>
-            </td>
-            </tr>
-    @endforeach
 
-        </tbody>
-        </table>
-    </div>
-    </div>
     <!-- Modal -->
     @foreach ($data_produk as $item)
         <div class="modal fade" id="hapus{{$item->id_produk}}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
@@ -100,11 +79,11 @@
                         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     </div>
                     <div class="modal-body">
-                        Apakah Anda yakin ingin menghapus produk {{$item->nama_produk}}?
+                        Apakah Anda yakin ingin menghapus produk <b>{{$item->nama_produk}}</b>?
                     </div>
                     <div class="modal-footer">
                         <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                        <button type="sumbit" class="btn btn-danger">Ya, Hapus</button>
+                        <button type="submit" class="btn btn-danger">Ya, Hapus</button>
                     </div>
                 </form>
             </div>

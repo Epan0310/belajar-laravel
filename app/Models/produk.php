@@ -13,7 +13,9 @@ class produk extends Model
     protected $primaryKey = "id_produk";
 
     //inisialisasi data yang bisa diisi
-    protected $fillable = ['nama_produk', 'harga', 'deskripsi_produk', 'id_kategori', 'stok'];
+    // protected $fillable = ['nama_produk', 'harga', 'deskripsi_produk', 'id_kategori', 'stok'];
 
-    public $timestamps = false;
+    // public $timestamps = false;
+
+    protected $guarded = ['id_produk'];
 }
