@@ -44,14 +44,13 @@ class ProdukController extends Controller
 
     public function store(Request $request)
     {
-        //
         $request->validate([
             'nama_produk' => 'required|min:8|max:255',
             'harga_produk' => 'required',
-            'deskripsi_produk' => 'required', // Sesuaikan dengan name="" di add.blade.php
-            'stok' => 'required', // Sesuaikan dengan name="" di add.blade.php
-            'kategori' => 'required', // Sesuaikan dengan name="" di add.blade.php
-            'gambar' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048', // Validasi untuk gambar
+            'deskripsi_produk' => 'required',
+            'stok' => 'required',
+            'kategori' => 'required',
+            'gambar' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
         ], [
             'nama_produk.required' => 'Nama produk wajib diisi',
             'nama_produk.min' => 'Nama produk minimal 8 karakter',
@@ -63,20 +62,27 @@ class ProdukController extends Controller
             'gambar.required' => 'Gambar produk wajib diunggah',
         ]);
 
+        // Ambil kode produk berformat PRDxxx terbesar di database
+        $lastProduk = produk::where('kode_produk', 'like', 'PRD%')
+            ->orderBy('kode_produk', 'desc')
+            ->first();
+
+        $urutan = $lastProduk ? (int) substr($lastProduk->kode_produk, 3) + 1 : 1;
+        $kodeProduk = 'PRD' . str_pad($urutan, 3, '0', STR_PAD_LEFT);
+
         $namaFile = Str::random(10) . '.' . $request->gambar->extension();
         $request->gambar->move(public_path('images'), $namaFile);
 
         produk::create([
-            'kode_produk' => Str::random(),
+            'kode_produk' => $kodeProduk,
             'nama_produk' => $request->nama_produk,
-            'harga' => $request->harga_produk, // Key kiri wajib 'harga'
+            'harga' => $request->harga_produk,
             'deskripsi_produk' => $request->deskripsi_produk,
             'id_kategori' => $request->kategori,
             'stok' => $request->stok,
-            'gambar' => $namaFile, // Simpan nama file gambar ke database
+            'gambar' => $namaFile,
         ]);
 
-        // Redirect ke halaman daftar produk dengan pesan sukses
         return redirect('/products')->with('message', 'Produk berhasil ditambahkan!');
     }
 

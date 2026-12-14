@@ -43,7 +43,11 @@
                     @forelse ($data_produk as $item)
                         <tr>
                             <th scope="row">{{ $loop->iteration }}</th>
-                            <td>{{$item->kode_produk}}</td>
+                            <td class="text-center">
+                                <img src="data:image/png;base64,{{ DNS2D::getBarcodePNG(url('/products/' . $item->id_produk), 'QRCODE', 2.5, 2.5, [0, 0, 0], [255, 255, 255]) }}"
+                                    alt="QR Detail">
+                                <div class="small text-muted mt-1">{{ $item->kode_produk }}</div>
+                            </td>
                             <td>{{$item->nama_produk}}</td>
                             <td>{{$item->harga}}</td>
                             <td>{{$item->stok}}</td>
