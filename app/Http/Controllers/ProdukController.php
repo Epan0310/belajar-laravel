@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\produk;
+use App\Models\Kategori;
 
 class ProdukController extends Controller
 {
@@ -17,11 +18,13 @@ class ProdukController extends Controller
             'type' => 'Toko Online',
         ];
 
-        $request->keyword;
+        $search = $request->keyword;
 
-        $produk = produk::when($request->keyword, function ($query, $keyword) {
-            return $query->where('nama_produk', 'like', "%{$keyword}%");
-        })->get(); //query untuk mengambil semua data dari tabel produk
+        $produk = produk::when($search, function ($query, $search) {
+            return $query->where('nama_produk', 'like', "%{$search}%");
+        })
+            ->join('tb_kategori', 'tb_produk.id_kategori', '=', 'tb_kategori.id_kategori')
+            ->get(); //query untuk mengambil semua data dari tabel produk
         // $queryBuilder = DB::table()->get(); //query builder untuk mengambil semua data dari tabel produk
         return view('pages.produk.show', [
             'data_toko' => $toko,
@@ -32,7 +35,11 @@ class ProdukController extends Controller
     public function create()
     {
         //
-        return view('pages.produk.add');
+        $data_kategori = Kategori::get();
+
+        return view('pages.produk.add', [
+            'data' => $data_kategori,
+        ]);
     }
 
     public function store(Request $request)
@@ -42,19 +49,25 @@ class ProdukController extends Controller
             'nama_produk' => 'required|min:8|max:255',
             'harga_produk' => 'required',
             'deskripsi_produk' => 'required', // Sesuaikan dengan name="" di add.blade.php
+            'stok' => 'required', // Sesuaikan dengan name="" di add.blade.php
+            'kategori' => 'required', // Sesuaikan dengan name="" di add.blade.php
         ], [
             'nama_produk.required' => 'Nama produk wajib diisi',
             'nama_produk.min' => 'Nama produk minimal 8 karakter',
             'nama_produk.max' => 'Nama produk maksimal 255 karakter',
             'harga_produk.required' => 'Harga produk wajib diisi',
             'deskripsi_produk.required' => 'Deskripsi produk wajib diisi',
+            'stok.required' => 'Stok produk wajib diisi',
+            'kategori.required' => 'Kategori produk wajib diisi',
         ]);
 
         produk::create([
+            'kode_produk' => 'PRD' . rand(100, 999),
             'nama_produk' => $request->nama_produk,
             'harga' => $request->harga_produk, // Key kiri wajib 'harga'
             'deskripsi_produk' => $request->deskripsi_produk,
-            'id_kategori' => '1',
+            'id_kategori' => $request->kategori,
+            'stok' => $request->stok,
         ]);
 
         // Redirect ke halaman daftar produk dengan pesan sukses
@@ -64,18 +77,22 @@ class ProdukController extends Controller
     public function show($id)
     {
         $data = produk::findOrFail($id);
+        $data_kategori = Kategori::get();
 
         return view('pages.produk.detail', [
-            'produk' => $data
+            'produk' => $data,
+            'kategori' => $data_kategori,
         ]);
     }
 
     public function edit($id)
     {
         $data = produk::findOrFail($id);
+        $data_kategori = Kategori::get();
 
         return view('pages.produk.edit', [
-            'produk' => $data
+            'produk' => $data,
+            'data' => $data_kategori,
         ]);
     }
 
@@ -84,19 +101,25 @@ class ProdukController extends Controller
         $request->validate([
             'nama_produk' => 'required|min:8|max:255',
             'harga_produk' => 'required',
-            'deskripsi_produk' => 'required', // Sesuaikan dengan name="" di add.blade.php
+            'deskripsi_produk' => 'required',
+            'stok' => 'required',
+            'kategori' => 'required',
         ], [
             'nama_produk.required' => 'Nama produk wajib diisi',
             'nama_produk.min' => 'Nama produk minimal 8 karakter',
             'nama_produk.max' => 'Nama produk maksimal 255 karakter',
             'harga_produk.required' => 'Harga produk wajib diisi',
             'deskripsi_produk.required' => 'Deskripsi produk wajib diisi',
+            'stok.required' => 'Stok produk wajib diisi',
+            'kategori.required' => 'Kategori produk wajib diisi',
         ]);
 
         produk::where('id_produk', $id)->update([
             'nama_produk' => $request->nama_produk,
-            'harga' => $request->harga_produk, // Key kiri wajib 'harga'
+            'harga' => $request->harga_produk,
             'deskripsi_produk' => $request->deskripsi_produk,
+            'stok' => $request->stok,
+            'id_kategori' => $request->kategori,
         ]);
 
         return redirect('/products')->with('message', 'Produk berhasil diupdate!');

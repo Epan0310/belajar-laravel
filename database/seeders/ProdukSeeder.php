@@ -13,26 +13,43 @@ class ProdukSeeder extends Seeder
      */
     public function run(): void
     {
+        DB::table('tb_kategori')->insert([
+            [
+                'nama_kategori' => 'Elektronik',
+                'deskripsi_kategori' => 'Kategori untuk produk elektronik',
+            ],
+            [
+                'nama_kategori' => 'Rumah Tangga',
+                'deskripsi_kategori' => 'Kategori untuk produk rumah tangga',
+            ],
+        ]);
+
         //query untuk menambahkan data ke tabel "tb_produk"
         DB::table("tb_produk")->insert([
             [
+                'kode_produk' => 'PRD001',
                 'nama_produk' => 'iphone 14 Pro Max',
                 'harga' => 15000000,
                 'deskripsi_produk' => 'ini adalah sebuah deskripsi dummy',
-                'id_kategori' => 2,
+                'stok' => 100,
+                'id_kategori' => 1,
                 'created_at' => now(),
             ],
             [
-                'nama_produk' => 'Smartwatch Samsung Galaxy Watch 5',
-                'harga' => 16000000,
+                'kode_produk' => 'PRD002',
+                'nama_produk' => 'iphone 15 Pro Max',
+                'harga' => 20000000,
                 'deskripsi_produk' => 'ini adalah sebuah deskripsi dummy',
-                'id_kategori' => 2,
+                'stok' => 50,
+                'id_kategori' => 1,
                 'created_at' => now(),
             ],
             [
-                'nama_produk' => 'Smartwatch Samsung Galaxy Watch 5',
-                'harga' => 16000000,
+                'kode_produk' => 'PRD003',
+                'nama_produk' => 'Sapu Lidi',
+                'harga' => 50000,
                 'deskripsi_produk' => 'ini adalah sebuah deskripsi dummy',
+                'stok' => 10,
                 'id_kategori' => 2,
                 'created_at' => now(),
             ],
