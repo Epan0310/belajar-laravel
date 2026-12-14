@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use App\Models\produk;
 use App\Models\Kategori;
 
@@ -50,6 +51,7 @@ class ProdukController extends Controller
             'deskripsi_produk' => 'required', // Sesuaikan dengan name="" di add.blade.php
             'stok' => 'required', // Sesuaikan dengan name="" di add.blade.php
             'kategori' => 'required', // Sesuaikan dengan name="" di add.blade.php
+            'gambar' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048', // Validasi untuk gambar
         ], [
             'nama_produk.required' => 'Nama produk wajib diisi',
             'nama_produk.min' => 'Nama produk minimal 8 karakter',
@@ -58,15 +60,20 @@ class ProdukController extends Controller
             'deskripsi_produk.required' => 'Deskripsi produk wajib diisi',
             'stok.required' => 'Stok produk wajib diisi',
             'kategori.required' => 'Kategori produk wajib diisi',
+            'gambar.required' => 'Gambar produk wajib diunggah',
         ]);
 
+        $namaFile = Str::random(10) . '.' . $request->gambar->extension();
+        $request->gambar->move(public_path('images'), $namaFile);
+
         produk::create([
-            'kode_produk' => 'PRD' . rand(100, 999),
+            'kode_produk' => Str::random(),
             'nama_produk' => $request->nama_produk,
             'harga' => $request->harga_produk, // Key kiri wajib 'harga'
             'deskripsi_produk' => $request->deskripsi_produk,
             'id_kategori' => $request->kategori,
             'stok' => $request->stok,
+            'gambar' => $namaFile, // Simpan nama file gambar ke database
         ]);
 
         // Redirect ke halaman daftar produk dengan pesan sukses
@@ -103,6 +110,7 @@ class ProdukController extends Controller
             'deskripsi_produk' => 'required',
             'stok' => 'required',
             'kategori' => 'required',
+            'gambar' => 'image|mimes:jpeg,png,jpg,gif|max:2048',
         ], [
             'nama_produk.required' => 'Nama produk wajib diisi',
             'nama_produk.min' => 'Nama produk minimal 8 karakter',
@@ -111,7 +119,16 @@ class ProdukController extends Controller
             'deskripsi_produk.required' => 'Deskripsi produk wajib diisi',
             'stok.required' => 'Stok produk wajib diisi',
             'kategori.required' => 'Kategori produk wajib diisi',
+            'gambar' => 'Ganti disini',
         ]);
+
+        if ($request->hasFile('gambar')) {
+            $namaFile = Str::random(10) . '.' . $request->gambar->extension();
+            $request->gambar->move(public_path('images'), $namaFile);
+        } else {
+            $data_lama = Produk::findOrFail($id);
+            $namaFile = $data_lama->gambar;
+        }
 
         produk::where('id_produk', $id)->update([
             'nama_produk' => $request->nama_produk,
@@ -119,6 +136,7 @@ class ProdukController extends Controller
             'deskripsi_produk' => $request->deskripsi_produk,
             'stok' => $request->stok,
             'id_kategori' => $request->kategori,
+            'gambar' => $namaFile
         ]);
 
         return redirect('/products')->with('message', 'Produk berhasil diupdate!');

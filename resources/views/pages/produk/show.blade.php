@@ -49,8 +49,8 @@
                             <td>{{$item->stok}}</td>
                             <td>{{$item->nama_kategori}}</td>
                             <td>
-                                <button type="button" class="btn btn-danger" data-bs-toggle="modal"
-                                    data-bs-target="#hapus{{$item->id_produk}}">
+                                <button type="button" class="btn btn-danger" data-toggle="modal"
+                                    data-target="#hapus{{$item->id_produk}}">
                                     Hapus
                                 </button>
                                 <a href="/products/{{$item->id_produk}}/edit" type="button" class="btn btn-warning">Edit</a>
@@ -69,21 +69,24 @@
 
     <!-- Modal -->
     @foreach ($data_produk as $item)
-        <div class="modal fade" id="hapus{{$item->id_produk}}" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
-            aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <!-- Modal -->
+        <div class="modal fade" id="hapus{{$item->id_produk}}" tabindex="-1" aria-labelledby="exampleModalLabel"
+            aria-hidden="true">
             <div class="modal-dialog">
                 <form action="/products/{{$item->id_produk}}" method="POST" class="modal-content">
                     @csrf
                     @method('DELETE')
                     <div class="modal-header">
                         <h5 class="modal-title" id="staticBackdropLabel">Konfirmasi Hapus Produk</h5>
-                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
                     </div>
                     <div class="modal-body">
                         Apakah Anda yakin ingin menghapus produk <b>{{$item->nama_produk}}</b>?
                     </div>
                     <div class="modal-footer">
-                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Batal</button>
                         <button type="submit" class="btn btn-danger">Ya, Hapus</button>
                     </div>
                 </form>

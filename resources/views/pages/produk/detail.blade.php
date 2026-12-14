@@ -9,7 +9,11 @@
             Detail Produk Kami
         </div>
         <div class="card-body">
-            <img src="https://placehold.co/600x400" class="img-fluid" alt="...">
+            @if ($produk->gambar == null)
+                <p>Gambar tidak tersedia</p>
+            @else
+                <img src="{{asset('images/' . $produk->gambar)}}" class="img-fluid" width="500" alt="">
+            @endif
             <div class="card-body">
                 <p>Nama produk : {{ $produk->nama_produk }}</p>
                 <p>Harga : Rp. {{ $produk->harga }}</p>

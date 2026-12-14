@@ -67,7 +67,8 @@
                                 Total Stok Gudang
                             </div>
                             <div class="h5 mb-0 font-weight-bold text-gray-800">
-                                {{ number_format($total_stok, 0, ',', '.') }} Unit</div>
+                                {{ number_format($total_stok, 0, ',', '.') }} Unit
+                            </div>
                         </div>
                         <div class="col-auto">
                             <i class="fas fa-cubes fa-2x text-gray-300"></i>
@@ -87,7 +88,8 @@
                                 Nilai Aset Barang
                             </div>
                             <div class="h5 mb-0 font-weight-bold text-gray-800">Rp
-                                {{ number_format($nilai_aset, 0, ',', '.') }}</div>
+                                {{ number_format($nilai_aset, 0, ',', '.') }}
+                            </div>
                         </div>
                         <div class="col-auto">
                             <i class="fas fa-wallet fa-2x text-gray-300"></i>

@@ -1,10 +1,10 @@
 <!-- Sidebar -->
-<ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+<ul class="navbar-nav bg-gradient-danger sidebar sidebar-dark accordion" id="accordionSidebar">
 
     <!-- Sidebar - Brand -->
     <a class="sidebar-brand d-flex align-items-center justify-content-center" href="index.html">
         <div class="sidebar-brand-icon">
-            <i class="fas fa-home"></i>
+            <i class="fa-solid fa-shop"></i>
         </div>
         <div class="sidebar-brand-text mx-3">Toko Enjoy</div>
     </a>
@@ -50,12 +50,12 @@
     <!-- Nav Item - Tables -->
     <li class="nav-item">
         <a class="nav-link" href="/products">
-            <i class="fas fa-fw fa-box"></i>
+            <i class="fa-solid fa-cart-shopping"></i>
             <span>Produk</span></a>
     </li>
     <li class="nav-item">
         <a class="nav-link" href="/kategori">
-            <i class="fas fa-fw fa-database"></i>
+            <i class="fa-solid fa-tags"></i>
             <span>Kategori</span></a>
     </li>
 

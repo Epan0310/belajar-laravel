@@ -7,10 +7,26 @@
             Update Data Produk
         </div>
         <div class="card-body">
-            <form action="/products/{{$produk->id_produk}}" method="POST">
+            <form action="/products/{{$produk->id_produk}}" method="POST" enctype="multipart/form-data">
                 @method('PUT')
                 @csrf
                 <div class="row">
+                    <div class="col-sm-6">
+                        @if ($produk->gambar == null)
+                            <p>Gambar tidak tersedia</p>
+                        @else
+                            <img src="{{asset('images/' . $produk->gambar)}}" class="img-fluid" width="500" alt="">
+                        @endif
+                        <div class="mb-3">
+                            <label class="form-label">Gambar Produk</label>
+                            <input type="file" class="form-control" name="gambar">
+                            <div class="form-text text-muted">*Isi bagian ini jika ingin mengganti gambar yang sudah ada.
+                            </div>
+                            @error('gambar')
+                                <div class="form-text text-danger">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
                     <div class="col-sm-6">
                         <div class="mb-3">
                             <label class="form-label">Nama Produk</label>
@@ -41,7 +57,7 @@
                     <div class="col-sm-6">
                         <div class="mb-3">
                             <label class="form-label">Kategori</label>
-                            <select class="form-select" aria-label="Default select example" name="kategori">
+                            <select class="custom-select" aria-label="Default select example" name="kategori">
                                 @foreach ($data as $item)
                                     <option value="{{$item->id_kategori}}" {{$item->id_kategori == $produk->id_kategori ? 'selected' : ''}}>
                                         {{$item->nama_kategori}}
@@ -55,9 +71,10 @@
                     </div>
                     <div class="col-12">
                         <div class="form-floating">
+
+                            <label>Deskripsi Produk</label>
                             <textarea class="form-control" name="deskripsi_produk" placeholder="Leave a comment here"
                                 style="height: 100px">{{$produk->deskripsi_produk}}</textarea>
-                            <label>Deskripsi Produk</label>
                             @error('deskripsi_produk')
                                 <div class="form-text text-danger">{{$message}}</div>
                             @enderror
