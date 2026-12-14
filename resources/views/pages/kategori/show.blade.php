@@ -1,8 +1,6 @@
 @extends('layouts.master')
-
+@section('title', 'Daftar Kategori')
 @section('content')
-    <h1>Daftar Kategori Produk</h1>
-    <hr>
     <a href="/kategori/create" class="btn btn-danger mb-3">Tambah Kategori</a>
 
     @if (session('message'))

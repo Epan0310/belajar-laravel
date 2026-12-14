@@ -1,5 +1,5 @@
 @extends('layouts.master')
-
+@section('title', 'Tambah Kategori')
 @section('content')
     <div class="card">
         <div class="card-header">

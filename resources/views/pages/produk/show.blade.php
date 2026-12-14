@@ -1,9 +1,6 @@
 @extends('layouts.master')
-
+@section ('title', 'Daftar Produk')
 @section('content')
-    <h1>
-        Daftar Produk Kami
-    </h1>
     <a href="/products/create" type="button" class="btn btn-danger mb-3">Tambah Produk</a>
     <div class="alert alert-danger">
         <b>Nama :</b> {{$data_toko['nama_toko']}}

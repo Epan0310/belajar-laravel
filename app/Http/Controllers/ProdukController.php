@@ -34,11 +34,10 @@ class ProdukController extends Controller
 
     public function create()
     {
-        //
         $data_kategori = Kategori::get();
 
         return view('pages.produk.add', [
-            'data' => $data_kategori,
+            'data_kategori' => $data_kategori,
         ]);
     }
 
